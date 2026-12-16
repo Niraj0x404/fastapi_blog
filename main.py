@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
+
 app = FastAPI()
 
 posts: list[dict] = [
@@ -28,3 +30,15 @@ def root():
 @app.get("/api")
 def get_post():
     return posts
+
+
+@app.get("/postss", response_class=HTMLResponse)
+@app.get("/api/postss", response_class=HTMLResponse)
+def APII():
+    return "<h1>Welcome to the world of FastAPI!</h1>"
+
+
+@app.get("/postss", response_class=HTMLResponse, include_in_schema=False)
+@app.get("/api/postss", response_class=HTMLResponse, include_in_schema=False)
+def APII():
+    return "<h1>Welcome to the world of FastAPI!</h1>"
